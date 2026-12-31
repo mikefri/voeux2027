@@ -1,0 +1,6 @@
+*.csv
+*.vcf
+contacts*
+.DS_Store
+node_modules/
+.vercel/
