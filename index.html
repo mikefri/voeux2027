@@ -2,123 +2,558 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080814">
+<meta name="description" content="Cartes de vœux 2027 animées et personnalisées, envoyées en un clic par contact.">
 <title>Vœux Express 2027 ✨</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box;margin:0}
-body{font-family:system-ui,sans-serif;background:#080814;color:#f5f0e6;min-height:100vh}
-#fx{position:fixed;inset:0;pointer-events:none}
-section{position:relative;max-width:640px;margin:0 auto;padding:24px}
-h1{font-size:2rem;background:linear-gradient(90deg,#ffd700,#ff9d00);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
-#carte{text-align:center;padding-top:15vh}
-#carte h1{font-size:2.6rem}
-#countdown{font-size:1.4rem;margin:20px 0;color:#ffd700;font-variant-numeric:tabular-nums}
-#signature{opacity:.8;margin-bottom:24px}
-input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#12122a;color:#fff;margin:6px 0 14px}
-textarea{min-height:110px;font-family:monospace}
-button,.btn{display:inline-block;padding:8px 14px;border-radius:20px;border:0;background:#ffd700;color:#111;font-weight:600;cursor:pointer;text-decoration:none;margin:3px;font-size:.9rem}
-li{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px;border-bottom:1px solid #222;list-style:none}
-li span{flex:1;min-width:90px;font-weight:600}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+:root{--or:#ffd700;--or2:#ff9d00;--bg:#080814;--card:#12122a;--line:#26264a}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#f5f0e6;min-height:100vh;-webkit-text-size-adjust:100%}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+section{max-width:680px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.15;background:linear-gradient(90deg,var(--or),var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+h2{font-size:.8rem;margin:22px 0 4px;color:var(--or);text-transform:uppercase;letter-spacing:.08em}
+p{line-height:1.5}
+a{color:var(--or)}
+#carte{text-align:center;padding-top:12vh}
+#carte h1{font-size:clamp(2rem,9vw,3rem)}
+.voeu{font-size:1.05rem;opacity:.9;margin:10px auto 0;max-width:34ch}
+[data-countdown]{font-variant-numeric:tabular-nums;color:var(--or);font-weight:700;margin:20px 0;font-size:1.1rem}
+#signature{opacity:.85;margin-bottom:24px;font-style:italic}
+label{display:block;font-size:.82rem;opacity:.85;margin-top:12px}
+input,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:#fff;font:inherit;margin-top:5px}
+textarea{min-height:104px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;resize:vertical}
+input[type=file]{padding:8px;font-size:.78rem}
+button,.btn{display:inline-block;padding:9px 14px;border-radius:999px;border:0;background:linear-gradient(90deg,var(--or),var(--or2));color:#151515;font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none;margin:5px 5px 0 0;font-family:inherit}
+button.ghost{background:transparent;border:1px solid var(--line);color:#f5f0e6;font-weight:600}
+button:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+ul{list-style:none;margin-top:10px}
+li{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:9px 6px;border-bottom:1px solid var(--line)}
+li .nom{flex:1;min-width:110px;font-weight:700;cursor:pointer}
+li .num{display:block;font-size:.7rem;opacity:.55;font-weight:400}
 li.ok{opacity:.45}
-li.ok span::after{content:" ✅"}
-#stats{margin-top:12px;color:#ffd700}
-.creer{color:#ffd700}
+li.ok .nom::after{content:" ✅"}
+#stats{margin-top:14px;color:var(--or);font-weight:700;font-size:.9rem}
+#barreWrap{height:6px;background:var(--card);border-radius:99px;overflow:hidden;margin-top:8px}
+#barre{height:100%;width:0;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .3s}
+.note{font-size:.76rem;opacity:.6;margin-top:8px;line-height:1.45}
+code{background:var(--card);padding:1px 5px;border-radius:5px;font-size:.85em}
+summary{cursor:pointer}
 </style>
 </head>
 <body>
-<canvas id="fx"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
 
-<section id="carte" hidden>
-  <h1 id="titre"></h1>
-  <p>Que 2027 t'apporte bonheur, santé et réussite 🥂</p>
-  <div id="countdown"></div>
-  <p id="signature"></p>
-  <a class="creer" id="creer">✨ Crée ta propre carte de vœux</a>
-</section>
+  <!-- ===== CARTE REÇUE PAR TES PROCHES ===== -->
+  <section id="carte" hidden>
+    <h1 id="titre"></h1>
+    <p class="voeu">Que 2027 t'apporte bonheur, santé et réussite 🥂</p>
+    <p data-countdown></p>
+    <p id="signature"></p>
+    <button id="boum">🎆 Encore des feux !</button>
+    <p style="margin-top:26px"><a id="creer" href="#">✨ Crée ta propre carte de vœux</a></p>
+  </section>
 
-<section id="admin" hidden>
-  <h1>Vœux Express 2027 ✨</h1>
-  <label>Ton prénom<input id="from" placeholder="Mike"></label>
-  <label>Lien public de cette page<input id="base"></label>
-  <label>Contacts — un par ligne : <code>Prénom,téléphone</code> ou <code>Prénom,email</code> (téléphone optionnel)
-  <textarea id="contacts" placeholder="Sarah,0612345678&#10;Maman,0612345678&#10;Papy&#10;Copain,0612345678"></textarea></label>
-  <button id="generer">🚀 Générer la liste d'envoi</button>
-  <ul id="liste"></ul>
-  <p id="stats"></p>
-</section>
+  <!-- ===== TON TABLEAU DE BORD ===== -->
+  <section id="admin" hidden>
+    <h1>Vœux Express 2027 ✨</h1>
+    <p class="note" data-countdown></p>
 
+    <h2>1 · Réglages</h2>
+    <label>Ton prénom (signature)<input id="from" placeholder="Mike" autocomplete="given-name"></label>
+    <label>Lien public de cette page<input id="base" inputmode="url"></label>
+    <label>Message — variables <code>{prenom}</code> <code>{lien}</code> <code>{annee}</code> <code>{de}</code>
+      <textarea id="msg"></textarea></label>
+
+    <h2>2 · Tes contacts</h2>
+    <label>Un par ligne : <code>Prénom,téléphone</code> ou <code>Prénom,email</code> (coordonnée optionnelle)
+      <textarea id="contacts" placeholder="Sarah,0612345678&#10;Maman,0612345678&#10;Papy"></textarea></label>
+    <div class="row">
+      <button class="ghost" id="btnPicker" hidden>📱 Contacts du téléphone</button>
+      <button class="ghost" id="btnGoogle">📇 Import Google</button>
+      <button class="ghost" id="btnGroupe">👨‍👩‍👧 Message groupe</button>
+      <button class="ghost" id="btnInstall" hidden>📲 Installer</button>
+    </div>
+    <label>📥 Ou importer un fichier exporté (Google CSV / vCard .vcf) — lecture 100 % locale
+      <input type="file" id="fichier" accept=".csv,.vcf,text/csv,text/vcard"></label>
+    <details>
+      <summary class="note">⚙️ Réglage Google (Client ID) — une seule fois</summary>
+      <label>Client ID OAuth<input id="clientId" placeholder="1234567890-abc.apps.googleusercontent.com"></label>
+      <p class="note">console.cloud.google.com → activer « People API » → écran de consentement en « Testing » + ton Gmail en test user → ID client OAuth « Application Web » avec l'origine <code id="origine"></code>.</p>
+    </details>
+
+    <h2>3 · Envoi</h2>
+    <div class="row">
+      <button id="generer">🚀 Générer la liste</button>
+      <input id="recherche" placeholder="🔎 Filtrer un prénom…" style="flex:1;min-width:150px;margin:5px 0 0">
+    </div>
+    <ul id="liste"></ul>
+    <p id="stats"></p>
+    <div id="barreWrap"><div id="barre"></div></div>
+    <div class="row" style="margin-top:14px">
+      <button class="ghost" id="btnReset">↩️ Remettre les envois à zéro</button>
+      <button class="ghost" id="btnWipe">🗑️ Effacer toutes mes données</button>
+    </div>
+    <p class="note">Tout reste dans ton navigateur (localStorage). Aucun serveur, aucun envoi automatique : tu valides chaque message.</p>
+  </section>
+
+</main>
 <script>
-const $=id=>document.getElementById(id);
+'use strict';
+const $ = id => document.getElementById(id);
+const ANNEE = 2027;
+const CIBLE = new Date(ANNEE, 0, 1, 0, 0, 0);   // minuit, heure locale
+const INDICATIF = '33';                          // pays par défaut pour les 06...
+const MSG_DEFAUT = "✨ Bonne année {prenom} ! 🎉\nJe te souhaite une merveilleuse année {annee} : bonheur, santé et réussite.\nUne petite carte animée rien que pour toi 👉 {lien}\n🥂 {de}";
 
-/* Feux d'artifice */
-const cv=$('fx'),cx=cv.getContext('2d');let W,H,P=[];
-const resize=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};
-resize();addEventListener('resize',resize);
-const boom=(x,y)=>{const h=Math.random()*360;for(let i=0;i<70;i++){const a=Math.random()*6.283,s=1+Math.random()*4;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:60+Math.random()*40,h})}};
-(function tick(){cx.fillStyle='rgba(8,8,20,.22)';cx.fillRect(0,0,W,H);
-if(Math.random()<.04)boom(Math.random()*W,Math.random()*H*.6);
-P=P.filter(p=>p.l>0);
-for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.l--;cx.fillStyle=`hsla(${p.h},100%,60%,${p.l/100})`;cx.fillRect(p.x,p.y,2,2)}
-requestAnimationFrame(tick)})();
+/* ---------- 1. Feux d'artifice ---------- */
+const cv = $('fx'), cx = cv.getContext('2d');
+const CALME = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W = 0, H = 0, P = [];
+function resize(){
+  const r = Math.min(window.devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * r; cv.height = H * r;
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  cx.setTransform(r, 0, 0, r, 0, 0);
+}
+resize();
+addEventListener('resize', resize);
+function boom(x, y){
+  const h = Math.random() * 360, n = CALME ? 26 : 70;
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2, s = (CALME ? 0.6 : 1) * (1 + Math.random() * 4);
+    P.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: 60 + Math.random() * 40, h: h });
+  }
+}
+function tick(){
+  cx.fillStyle = 'rgba(8,8,20,.22)';
+  cx.fillRect(0, 0, W, H);
+  if (!CALME && !document.hidden && Math.random() < 0.04) boom(Math.random() * W, Math.random() * H * 0.6);
+  P = P.filter(p => p.l > 0);
+  for (const p of P){
+    p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.vx *= 0.99; p.l--;
+    cx.fillStyle = 'hsla(' + p.h + ',100%,' + Math.min(75, 55 + p.l / 6) + '%,' + Math.min(1, p.l / 60) + ')';
+    cx.fillRect(p.x, p.y, 2.2, 2.2);
+  }
+  requestAnimationFrame(tick);
+}
+tick();
 
-/* Compte à rebours */
-const cible=new Date('2027-01-01T00:00:00');
-setInterval(()=>{const el=$('countdown');if(!el)return;const d=cible-Date.now();
-if(d<=0){el.textContent='🎆 BONNE ANNÉE 2027 !';return}
-const h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3);
-el.textContent=`Minuit dans ${h}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`},1000);
+/* ---------- 2. Compte à rebours ---------- */
+const pad = n => String(n).padStart(2, '0');
+let dejaMinuit = false;
+function majCompte(){
+  const d = CIBLE - Date.now();
+  let txt;
+  if (d <= 0){
+    txt = '🎆 BONNE ANNÉE ' + ANNEE + ' !';
+    if (!dejaMinuit){ dejaMinuit = true; for (let i = 0; i < 6; i++) setTimeout(() => boom(Math.random() * W, Math.random() * H * 0.7), i * 350); }
+  } else {
+    const j = Math.floor(d / 864e5), h = Math.floor(d % 864e5 / 36e5),
+          m = Math.floor(d % 36e5 / 6e4), s = Math.floor(d % 6e4 / 1e3);
+    txt = '⏳ Minuit dans ' + (j > 0 ? j + 'j ' : '') + h + 'h ' + pad(m) + 'm ' + pad(s) + 's';
+  }
+  document.querySelectorAll('[data-countdown]').forEach(el => { el.textContent = txt; });
+}
+majCompte();
+setInterval(majCompte, 1000);
 
-const q=new URLSearchParams(location.search);
-const pageUrl=location.origin+location.pathname;
+/* ---------- 3. Utilitaires contacts ---------- */
+function cleanNum(t){
+  let p = String(t || '').replace(/[^\d+]/g, '').replace(/(?!^)\+/g, '');
+  if (p.startsWith('+')) p = p.slice(1);
+  if (p.startsWith('00')) p = p.slice(2);
+  if (p.length === 10 && p.startsWith('0')) p = INDICATIF + p.slice(1);
+  return p;
+}
+function lineFrom(nom, val){
+  nom = String(nom || '').trim().split(/\s+/)[0].replace(/[,;]/g, ' ').trim();
+  if (!nom) return null;
+  const v = String(val || '').trim();
+  if (!v) return nom;
+  if (v.indexOf('@') > -1) return nom + ',' + v;
+  const n = cleanNum(v);
+  return n.length >= 9 ? nom + ',' + n : nom;
+}
+const keyOf = l => {
+  const i = l.indexOf(',');
+  const n = (i < 0 ? l : l.slice(0, i)).trim().toLowerCase();
+  let c = (i < 0 ? '' : l.slice(i + 1)).trim();
+  if (c && c.indexOf('@') < 0) c = cleanNum(c);
+  return n + '|' + c;
+};
 
-if(q.has('to')){
-  /* MODE CARTE (ce que voient tes contacts) */
-  $('admin').remove();$('carte').hidden=false;
-  const to=q.get('to'),de=q.get('de')||'';
-  document.title=`Bonne année ${to} ! ✨`;
-  $('titre').textContent=`Bonne année ${to} ! 🎉`;
-  $('signature').textContent=de?`Avec toute mon amitié — ${de}`:'';
-  $('creer').href=pageUrl;
-}else{
-  /* MODE ENVOI (ton tableau de bord) */
-  $('carte').remove();$('admin').hidden=false;
-  const store=JSON.parse(localStorage.getItem('voeux2027')||'{}');
-  $('from').value=store.from||'';
-  $('base').value=store.base||pageUrl;
-  $('contacts').value=store.contacts||'';
-  const sent=new Set(store.sent||[]);
-  const save=()=>localStorage.setItem('voeux2027',JSON.stringify({from:$('from').value,base:$('base').value,contacts:$('contacts').value,sent:[...sent]}));
-  ['from','base','contacts'].forEach(id=>$(id).addEventListener('input',save));
-  const norm=t=>{t=t.trim();if(t.includes('@'))return{type:'mail',v:t};
-    let p=t.replace(/[^\d+]/g,'').replace(/^\+/,'');if(p.startsWith('0'))p='33'+p.slice(1);return{type:'tel',v:p}};
-  $('generer').onclick=()=>{
-    save();
-    const from=$('from').value.trim()||'Moi';
-    const base=$('base').value.trim().split('?')[0];
-    const ul=$('liste');ul.innerHTML='';
-    const stats=()=>{$('stats').textContent=`${ul.querySelectorAll('li.ok').length} / ${ul.querySelectorAll('li').length} vœux envoyés ✅`};
-    $('contacts').value.split('\n').map(l=>l.trim()).filter(Boolean).forEach(line=>{
-      const parts=line.split(/[,;]/);const n=parts.shift().trim();if(!n)return;
-      const t=parts.join('').trim();
-      const link=`${base}?to=${encodeURIComponent(n)}&de=${encodeURIComponent(from)}`;
-      const msg=`✨ Bonne année ${n} ! 🎉 Je te souhaite une merveilleuse année 2027, pleine de bonheur et de santé. Une petite carte rien que pour toi : ${link} 🥂`;
-      const li=document.createElement('li');
-      const lab=document.createElement('span');lab.textContent=n;li.appendChild(lab);
-      const mark=()=>{sent.add(n);li.classList.add('ok');save();stats()};
-      const mk=(txt,href)=>{const a=document.createElement('a');a.className='btn';a.textContent=txt;a.href=href;a.target='_blank';a.rel='noopener';a.addEventListener('click',()=>setTimeout(mark,400));li.appendChild(a)};
-      if(t){const c=norm(t);
-        if(c.type==='mail')mk('📧 Mail',`mailto:${c.v}?subject=${encodeURIComponent('Bonne année 2027 ✨')}&body=${encodeURIComponent(msg)}`);
-        else{mk('💬 WhatsApp',`https://wa.me/${c.v}?text=${encodeURIComponent(msg)}`);mk('📱 SMS',`sms:+${c.v}?&body=${encodeURIComponent(msg)}`)}
-      }else mk('💬 WhatsApp',`https://wa.me/?text=${encodeURIComponent(msg)}`);
-      const cp=document.createElement('button');cp.textContent='📋 Copier';
-      cp.onclick=async()=>{await navigator.clipboard.writeText(msg);cp.textContent='✅ Copié';mark()};
+/* ---------- 4. Parseur CSV (Google / Outlook) ---------- */
+function parseCSV(text){
+  const rows = []; let row = [], val = '', q = false;
+  text = String(text).replace(/^\uFEFF/, '');
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (q){
+      if (c === '"'){ if (text[i + 1] === '"'){ val += '"'; i++; } else q = false; }
+      else val += c;
+    } else {
+      if (c === '"') q = true;
+      else if (c === ','){ row.push(val); val = ''; }
+      else if (c === '\n'){ row.push(val); rows.push(row); row = []; val = ''; }
+      else if (c !== '\r') val += c;
+    }
+  }
+  if (val !== '' || row.length){ row.push(val); rows.push(row); }
+  return rows.filter(r => r.some(v => v.trim()));
+}
+function contactsFromCSV(text){
+  const rows = parseCSV(text);
+  if (!rows.length) return [];
+  const head = rows[0].map(h => h.trim().toLowerCase());
+  const hasHeader = head.some(h => /name|nom|phone|tel|mail/.test(h));
+  const H = hasHeader ? head : rows[0].map((_, i) => 'col' + i);
+  const body = hasHeader ? rows.slice(1) : rows;
+  const iFirst = H.findIndex(h => /^(given name|first name|prenom|prénom)$/.test(h));
+  const iName  = H.findIndex(h => /^(name|display name|full name|nom|nom complet)$/.test(h));
+  const iNom = iFirst > -1 ? iFirst : (iName > -1 ? iName : 0);
+  const phoneCols = [], mailCols = [];
+  H.forEach((h, i) => {
+    if (/phone|téléphone|tel|mobile|portable/.test(h) && !/type|label/.test(h)) phoneCols.push(i);
+    if (/e-?mail|courriel/.test(h) && !/type|label/.test(h)) mailCols.push(i);
+  });
+  const out = [], seen = new Set();
+  for (const r of body){
+    let nom = ((r[iFirst] || '') || (r[iName] || '') || (r[iNom] || '')).trim();
+    if (!nom) continue;
+    const cand = [];
+    if (phoneCols.length){
+      phoneCols.forEach(i => {
+        const typeHead = H[i].replace(/ - value$/, ' - type');
+        const ti = H.indexOf(typeHead);
+        const type = (ti > -1 && ti !== i ? (r[ti] || '') : H[i]).toLowerCase();
+        String(r[i] || '').split(/\s*:::\s*/).forEach(v => {
+          const n = cleanNum(v);
+          if (n.length >= 9) cand.push({ v: n, mobile: /mobile|portable|cell/.test(type) ? 1 : 0 });
+        });
+      });
+    } else {
+      r.forEach(v => { if (/^[+0][\d .()\-]{7,}$/.test(String(v).trim())){ const n = cleanNum(v); if (n.length >= 9) cand.push({ v: n, mobile: 0 }); } });
+    }
+    cand.sort((a, b) => b.mobile - a.mobile);
+    let contact = cand.length ? cand[0].v : '';
+    if (!contact){
+      const cols = mailCols.length ? mailCols : r.map((_, i) => i);
+      for (const i of cols){ const m = String(r[i] || '').trim(); if (m.indexOf('@') > -1){ contact = m; break; } }
+    }
+    const l = lineFrom(nom, contact);
+    if (!l) continue;
+    const k = keyOf(l);
+    if (seen.has(k)) continue;
+    seen.add(k); out.push(l);
+  }
+  return out;
+}
+
+/* ---------- 5. Parseur vCard (.vcf) ---------- */
+function qpDecode(s){
+  const bytes = [];
+  for (let i = 0; i < s.length; i++){
+    if (s[i] === '=' && /^[0-9A-F]{2}$/i.test(s.substr(i + 1, 2))){ bytes.push(parseInt(s.substr(i + 1, 2), 16)); i += 2; }
+    else bytes.push(s.charCodeAt(i) & 0xff);
+  }
+  try { return new TextDecoder('utf-8').decode(new Uint8Array(bytes)); } catch (e) { return s; }
+}
+function contactsFromVCF(text){
+  const flat = String(text).replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/\n[ \t]/g, '');
+  const cards = flat.split(/BEGIN:VCARD/i).slice(1);
+  const out = [], seen = new Set();
+  for (const card of cards){
+    let fn = '', gn = ''; const tels = [], mails = [];
+    for (const raw of card.split('\n')){
+      if (/^END:VCARD/i.test(raw)) break;
+      const idx = raw.indexOf(':'); if (idx < 0) continue;
+      const left = raw.slice(0, idx).toUpperCase(), params = left.split(';').slice(1).join(';');
+      const tag = left.split(';')[0].split('.').pop();
+      let val = raw.slice(idx + 1).trim();
+      if (/QUOTED-PRINTABLE/i.test(params)) val = qpDecode(val);
+      if (tag === 'FN') fn = val;
+      else if (tag === 'N' && !gn){ const p = val.split(';'); gn = (p[1] || p[0] || '').trim(); }
+      else if (tag === 'TEL') tels.push({ v: val, mobile: /CELL|MOBILE|PORTABLE/i.test(params) ? 1 : 0 });
+      else if (tag === 'EMAIL') mails.push(val);
+    }
+    tels.sort((a, b) => b.mobile - a.mobile);
+    const l = lineFrom(gn || fn, (tels[0] && tels[0].v) || mails[0] || '');
+    if (!l) continue;
+    const k = keyOf(l);
+    if (seen.has(k)) continue;
+    seen.add(k); out.push(l);
+  }
+  return out;
+}
+
+/* ---------- 6. Routage carte / tableau de bord ---------- */
+const q = new URLSearchParams(location.search);
+const pageUrl = location.origin + location.pathname;
+
+if (q.has('to')) {
+  /* ===== MODE CARTE (ce que voient tes proches) ===== */
+  $('admin').remove();
+  $('carte').hidden = false;
+  const to = (q.get('to') || '').slice(0, 40).trim() || 'toi';
+  const de = (q.get('de') || '').slice(0, 40).trim();
+  document.title = 'Bonne année ' + to + ' ! ✨';
+  $('titre').textContent = 'Bonne année ' + to + ' ! 🎉';
+  $('signature').textContent = de ? 'Avec toute mon amitié — ' + de : '';
+  $('creer').href = pageUrl;
+  $('boum').onclick = () => { for (let i = 0; i < 4; i++) setTimeout(() => boom(Math.random() * W, Math.random() * H * 0.7), i * 250); };
+  addEventListener('pointerdown', e => boom(e.clientX, e.clientY));
+} else {
+  /* ===== MODE ENVOI (ton tableau de bord) ===== */
+  $('carte').remove();
+  $('admin').hidden = false;
+  $('origine').textContent = location.origin;
+
+  const KEY = 'voeux2027';
+  let store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { store = {}; }
+  const sent = new Set(store.sent || []);
+  $('from').value = store.from || '';
+  $('base').value = store.base || pageUrl;
+  $('msg').value = store.msg || MSG_DEFAUT;
+  $('contacts').value = store.contacts || '';
+  $('clientId').value = localStorage.getItem(KEY + '_cid') || '';
+
+  const persist = () => localStorage.setItem(KEY, JSON.stringify({
+    from: $('from').value, base: $('base').value, msg: $('msg').value,
+    contacts: $('contacts').value, sent: Array.from(sent)
+  }));
+  ['from', 'base', 'msg', 'contacts'].forEach(id => $(id).addEventListener('input', persist));
+  $('clientId').addEventListener('input', () => localStorage.setItem(KEY + '_cid', $('clientId').value.trim()));
+
+  function buildMsg(nom){
+    const de = $('from').value.trim();
+    const base = ($('base').value.trim() || pageUrl).split('?')[0];
+    const lien = base + '?to=' + encodeURIComponent(nom) + '&de=' + encodeURIComponent(de);
+    return ($('msg').value || MSG_DEFAUT)
+      .split('{prenom}').join(nom)
+      .split('{lien}').join(lien)
+      .split('{annee}').join(String(ANNEE))
+      .split('{de}').join(de);
+  }
+
+  const stats = () => {
+    const all = $('liste').querySelectorAll('li').length;
+    const ok = $('liste').querySelectorAll('li.ok').length;
+    $('stats').textContent = all ? ok + ' / ' + all + ' vœux envoyés' : '';
+    $('barre').style.width = all ? (ok / all * 100) + '%' : '0%';
+  };
+
+  function render(){
+    persist();
+    const ul = $('liste'); ul.innerHTML = '';
+    $('contacts').value.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
+      const parts = line.split(/[,;]/);
+      const nom = parts.shift().trim();
+      if (!nom) return;
+      const contact = parts.join('').trim();
+      const msg = buildMsg(nom);
+      const li = document.createElement('li');
+      const lab = document.createElement('span');
+      lab.className = 'nom';
+      lab.textContent = nom;
+      lab.title = 'Clic : marquer comme envoyé / à faire';
+      if (contact){
+        const small = document.createElement('span');
+        small.className = 'num';
+        small.textContent = contact.indexOf('@') > -1 ? contact : '+' + cleanNum(contact);
+        lab.appendChild(small);
+      }
+      lab.onclick = () => { sent.has(nom) ? sent.delete(nom) : sent.add(nom); li.classList.toggle('ok'); persist(); stats(); };
+      li.appendChild(lab);
+      const mark = () => { sent.add(nom); li.classList.add('ok'); persist(); stats(); };
+      const mk = (txt, href) => {
+        const a = document.createElement('a');
+        a.className = 'btn'; a.textContent = txt; a.href = href;
+        a.target = '_blank'; a.rel = 'noopener';
+        a.addEventListener('click', () => setTimeout(mark, 400));
+        li.appendChild(a);
+      };
+      if (contact){
+        if (contact.indexOf('@') > -1){
+          mk('📧 Mail', 'mailto:' + contact + '?subject=' + encodeURIComponent('Bonne année ' + ANNEE + ' ✨') + '&body=' + encodeURIComponent(msg));
+        } else {
+          const n = cleanNum(contact);
+          mk('💬 WhatsApp', 'https://wa.me/' + n + '?text=' + encodeURIComponent(msg));
+          mk('📱 SMS', 'sms:+' + n + '?&body=' + encodeURIComponent(msg));
+        }
+      } else {
+        mk('💬 WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(msg));
+      }
+      const cp = document.createElement('button');
+      cp.className = 'ghost'; cp.textContent = '📋 Copier';
+      cp.onclick = async () => {
+        try { await navigator.clipboard.writeText(msg); }
+        catch (e){ const t = document.createElement('textarea'); t.value = msg; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+        cp.textContent = '✅ Copié'; setTimeout(() => { cp.textContent = '📋 Copier'; }, 2000);
+        mark();
+      };
       li.appendChild(cp);
-      if(sent.has(n))li.classList.add('ok');
+      if (sent.has(nom)) li.classList.add('ok');
       ul.appendChild(li);
     });
+    filtre();
     stats();
+  }
+  function filtre(){
+    const t = $('recherche').value.trim().toLowerCase();
+    $('liste').querySelectorAll('li').forEach(li => {
+      li.style.display = !t || li.firstChild.textContent.toLowerCase().indexOf(t) > -1 ? '' : 'none';
+    });
+  }
+  $('recherche').addEventListener('input', filtre);
+  $('generer').onclick = render;
+  $('msg').addEventListener('input', () => { if ($('liste').children.length) render(); });
+  $('from').addEventListener('input', () => { if ($('liste').children.length) render(); });
+  $('base').addEventListener('input', () => { if ($('liste').children.length) render(); });
+
+  function mergeLines(lines){
+    const map = new Map();
+    $('contacts').value.split('\n').map(l => l.trim()).filter(Boolean).forEach(l => map.set(keyOf(l), l));
+    let added = 0;
+    lines.forEach(l => {
+      const k = keyOf(l);
+      if (map.has(k)) return;
+      const nom = l.split(',')[0].trim().toLowerCase();
+      const riche = l.indexOf(',') > -1;
+      const vide = Array.from(map.entries()).filter(e => e[1].indexOf(',') < 0 && e[1].trim().toLowerCase() === nom);
+      if (riche && vide.length === 1){ map.delete(vide[0][0]); map.set(k, l); return; }
+      map.set(k, l); added++;
+    });
+    $('contacts').value = Array.from(map.values()).join('\n');
+    render();
+    return added;
+  }
+
+  /* --- Import fichier CSV / vCard (100 % local) --- */
+  $('fichier').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const txt = await f.text();
+    const lines = /\.vcf$/i.test(f.name) || /BEGIN:VCARD/i.test(txt) ? contactsFromVCF(txt) : contactsFromCSV(txt);
+    if (!lines.length){ alert('Aucun contact exploitable dans ce fichier.'); e.target.value = ''; return; }
+    const n = mergeLines(lines);
+    alert(n + ' nouveaux contacts ajoutés ✅\n' + lines.length + ' fiches lues, traitement 100 % local.');
+    e.target.value = '';
+  });
+
+  /* --- Contact Picker API (Android / Chrome) --- */
+  if ('contacts' in navigator && 'select' in navigator.contacts){
+    $('btnPicker').hidden = false;
+    $('btnPicker').onclick = async () => {
+      try {
+        const props = await navigator.contacts.getProperties();
+        const want = ['name', 'tel'].filter(p => props.indexOf(p) > -1);
+        const picked = await navigator.contacts.select(want, { multiple: true });
+        const lines = picked.map(c => lineFrom((c.name || [])[0], (c.tel || [])[0])).filter(Boolean);
+        if (!lines.length){ alert('Aucun contact sélectionné.'); return; }
+        alert(mergeLines(lines) + ' nouveaux contacts ajoutés ✅');
+      } catch (e) { /* annulation : on ne fait rien */ }
+    };
+  }
+
+  /* --- Google People API (OAuth) --- */
+  const SCOPE = 'https://www.googleapis.com/auth/contacts.readonly';
+  const loadGis = () => new Promise((res, rej) => {
+    if (window.google && window.google.accounts && window.google.accounts.oauth2) return res();
+    const s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+    s.onload = res; s.onerror = () => rej(new Error('Script Google indisponible (réseau ou bloqueur).'));
+    document.head.appendChild(s);
+  });
+  async function fetchAllContacts(token){
+    const out = []; let pageToken = '', pages = 0;
+    do {
+      const u = new URL('https://people.googleapis.com/v1/people/me/connections');
+      u.searchParams.set('personFields', 'names,phoneNumbers,emailAddresses');
+      u.searchParams.set('pageSize', '1000');
+      u.searchParams.set('sources', 'READ_SOURCE_TYPE_CONTACT');
+      if (pageToken) u.searchParams.set('pageToken', pageToken);
+      const r = await fetch(u, { headers: { Authorization: 'Bearer ' + token } });
+      if (!r.ok) throw new Error('People API ' + r.status + ' : ' + (await r.text()).slice(0, 180));
+      const j = await r.json();
+      (j.connections || []).forEach(p => {
+        const names = (p.names || [])[0] || {};
+        const ph = p.phoneNumbers || [];
+        const mob = ph.filter(x => /mobile|portable|cell/i.test(x.type || ''))[0] || ph[0] || {};
+        const mail = ((p.emailAddresses || [])[0] || {}).value || '';
+        const l = lineFrom(names.givenName || names.displayName || '', mob.value || mail);
+        if (l) out.push(l);
+      });
+      pageToken = j.nextPageToken || '';
+      pages++;
+    } while (pageToken && pages < 30);
+    return out;
+  }
+  $('btnGoogle').onclick = async () => {
+    const cid = $('clientId').value.trim();
+    if (!cid){ document.querySelector('details').open = true; alert('Renseigne d’abord ton Client ID Google (voir l’encadré Réglage Google).'); return; }
+    localStorage.setItem(KEY + '_cid', cid);
+    const btn = $('btnGoogle');
+    const reset = () => { btn.disabled = false; btn.textContent = '📇 Import Google'; };
+    btn.disabled = true; btn.textContent = '⏳ Connexion…';
+    try {
+      await loadGis();
+      const client = google.accounts.oauth2.initTokenClient({
+        client_id: cid,
+        scope: SCOPE,
+        callback: async resp => {
+          if (resp.error){ alert('Autorisation refusée : ' + resp.error); return reset(); }
+          try {
+            btn.textContent = '⏳ Lecture des contacts…';
+            const lines = await fetchAllContacts(resp.access_token);
+            const n = mergeLines(lines);
+            alert(n + ' nouveaux contacts ✅ (' + lines.length + ' fiches lues dans ton compte Google)');
+          } catch (err){ alert('Erreur : ' + err.message); }
+          try { google.accounts.oauth2.revoke(resp.access_token, () => {}); } catch (e) {}
+          reset();
+        },
+        error_callback: err => { alert('Popup Google fermée ou bloquée (' + (err && err.type) + ')'); reset(); }
+      });
+      client.requestAccessToken();
+    } catch (err){ alert(err.message); reset(); }
   };
-  if($('contacts').value)$('generer').click();
+
+  /* --- Message de groupe --- */
+  $('btnGroupe').onclick = async () => {
+    const msg = buildMsg('à tous');
+    try { await navigator.clipboard.writeText(msg); alert('Message de groupe copié ✅\nColle-le dans votre groupe WhatsApp / Messenger.'); }
+    catch (e){ prompt('Copie le message :', msg); }
+  };
+
+  /* --- Reset / effacement --- */
+  $('btnReset').onclick = () => {
+    if (!confirm('Remettre tous les envois à zéro ?')) return;
+    sent.clear(); persist(); render();
+  };
+  $('btnWipe').onclick = () => {
+    if (!confirm('Effacer définitivement prénom, contacts, message et suivi stockés dans ce navigateur ?')) return;
+    localStorage.removeItem(KEY); localStorage.removeItem(KEY + '_cid'); location.reload();
+  };
+
+  /* --- Installation PWA --- */
+  let promptInstall = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInstall = e; $('btnInstall').hidden = false; });
+  $('btnInstall').onclick = async () => { if (!promptInstall) return; promptInstall.prompt(); promptInstall = null; $('btnInstall').hidden = true; };
+
+  if ($('contacts').value.trim()) render();
+}
+
+/* ---------- 7. Service worker ---------- */
+if ('serviceWorker' in navigator && location.protocol === 'https:'){
+  addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 }
 </script>
 </body>
