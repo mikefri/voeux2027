@@ -21,30 +21,31 @@ h2{font-size:.8rem;margin:22px 0 4px;color:var(--or);text-transform:uppercase;le
 p{line-height:1.5}
 a{color:var(--or)}
 #carte{text-align:center;padding-top:12vh}
-#carte h1{font-size:clamp(2rem,9vw,3rem)}
+#carte h1{font-size:clamp(1.8rem,8vw,3rem)}
 .voeu{font-size:1.05rem;opacity:.9;margin:10px auto 0;max-width:34ch}
 [data-countdown]{font-variant-numeric:tabular-nums;color:var(--or);font-weight:700;margin:20px 0;font-size:1.1rem}
 #signature{opacity:.85;margin-bottom:24px;font-style:italic}
 label{display:block;font-size:.82rem;opacity:.85;margin-top:12px}
 input,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:#fff;font:inherit;margin-top:5px}
 textarea{min-height:104px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;resize:vertical}
-input[type=file]{padding:8px;font-size:.78rem}
-button,.btn{display:inline-block;padding:9px 14px;border-radius:999px;border:0;background:linear-gradient(90deg,var(--or),var(--or2));color:#151515;font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none;margin:5px 5px 0 0;font-family:inherit}
+button,.btn{display:inline-block;padding:10px 15px;border-radius:999px;border:0;background:linear-gradient(90deg,var(--or),var(--or2));color:#151515;font-weight:700;font-size:.84rem;cursor:pointer;text-decoration:none;margin:5px 5px 0 0;font-family:inherit}
 button.ghost{background:transparent;border:1px solid var(--line);color:#f5f0e6;font-weight:600}
-button:disabled{opacity:.5}
+button.big{width:100%;padding:14px;font-size:1rem;margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 ul{list-style:none;margin-top:10px}
 li{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:9px 6px;border-bottom:1px solid var(--line)}
-li .nom{flex:1;min-width:110px;font-weight:700;cursor:pointer}
+li .nom{flex:1;min-width:130px;font-weight:700;cursor:pointer}
 li .num{display:block;font-size:.7rem;opacity:.55;font-weight:400}
 li.ok{opacity:.45}
 li.ok .nom::after{content:" ✅"}
 #stats{margin-top:14px;color:var(--or);font-weight:700;font-size:.9rem}
 #barreWrap{height:6px;background:var(--card);border-radius:99px;overflow:hidden;margin-top:8px}
 #barre{height:100%;width:0;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .3s}
-.note{font-size:.76rem;opacity:.6;margin-top:8px;line-height:1.45}
+.note{font-size:.78rem;opacity:.65;margin-top:8px;line-height:1.5}
+.note b{opacity:1;color:var(--or)}
 code{background:var(--card);padding:1px 5px;border-radius:5px;font-size:.85em}
-summary{cursor:pointer}
+summary{cursor:pointer;padding:6px 0}
+details{border-top:1px solid var(--line);margin-top:10px}
 </style>
 </head>
 <body>
@@ -61,38 +62,49 @@ summary{cursor:pointer}
     <p style="margin-top:26px"><a id="creer" href="#">✨ Crée ta propre carte de vœux</a></p>
   </section>
 
-  <!-- ===== TON TABLEAU DE BORD ===== -->
+  <!-- ===== TABLEAU DE BORD ===== -->
   <section id="admin" hidden>
     <h1>Vœux Express 2027 ✨</h1>
     <p class="note" data-countdown></p>
 
-    <h2>1 · Réglages</h2>
+    <h2>1 · Tes contacts</h2>
+    <button class="big" id="btnImport">📱 Choisir dans mes contacts</button>
+    <div class="row">
+      <button class="ghost" id="btnFichier">📄 Fichier .vcf / .csv</button>
+      <button class="ghost" id="btnGroupe">👨‍👩‍👧 Message groupe</button>
+    </div>
+    <input type="file" id="fichier" accept=".csv,.vcf,text/csv,text/vcard,text/x-vcard" hidden>
+
+    <details id="installBox">
+      <summary class="note">⚡ <b>Encore plus simple : partager tes contacts vers l'app</b></summary>
+      <p class="note">1. Installe l'app (bouton ci-dessous).<br>
+      2. Ouvre ton appli <b>Contacts</b>, sélectionne les personnes, touche <b>Partager</b>.<br>
+      3. Choisis <b>Vœux 2027</b> dans la liste : les fiches arrivent toutes seules ici.<br>
+      (Android / Chrome ; sur iPhone, utilise le fichier .vcf.)</p>
+      <button class="ghost" id="btnInstall">📲 Installer l'application</button>
+    </details>
+
+    <details>
+      <summary class="note">📖 Comment récupérer mes contacts ? (2 minutes, sans compte à connecter)</summary>
+      <p class="note"><b>Android</b> : le gros bouton ouvre ton répertoire, tu coches les gens, c'est tout.<br>
+      <b>iPhone</b> : dans Contacts, glisse <b>deux doigts</b> sur les noms pour en sélectionner plusieurs, appui long sur un nom sélectionné → <b>Partager</b> → <b>Enregistrer dans Fichiers</b>, puis ici « 📄 Fichier .vcf / .csv ».<br>
+      <b>iPhone (variante)</b> : Contacts → <b>Listes</b> → appui long sur une liste → <b>Exporter</b> → Enregistrer dans Fichiers.<br>
+      <b>PC</b> : contacts.google.com → sélectionner → <b>Exporter</b> → Google CSV → glisse le fichier sur cette page.</p>
+    </details>
+
+    <label>Liste (modifiable) — <code>Prénom Nom,téléphone</code> ou <code>Prénom Nom,email</code>
+      <textarea id="contacts" placeholder="Sarah Martin,0612345678&#10;Julie Durand,0612345678&#10;Papy Robert"></textarea></label>
+
+    <h2>2 · Ton message</h2>
     <label>Ton prénom (signature)<input id="from" placeholder="Mike" autocomplete="given-name"></label>
     <label>Lien public de cette page<input id="base" inputmode="url"></label>
-    <label>Message — variables <code>{prenom}</code> <code>{lien}</code> <code>{annee}</code> <code>{de}</code>
+    <label>Variables : <code>{prenom}</code> <code>{nom}</code> <code>{nomcomplet}</code> <code>{lien}</code> <code>{annee}</code> <code>{de}</code>
       <textarea id="msg"></textarea></label>
-
-    <h2>2 · Tes contacts</h2>
-    <label>Un par ligne : <code>Prénom,téléphone</code> ou <code>Prénom,email</code> (coordonnée optionnelle)
-      <textarea id="contacts" placeholder="Sarah,0612345678&#10;Maman,0612345678&#10;Papy"></textarea></label>
-    <div class="row">
-      <button class="ghost" id="btnPicker" hidden>📱 Contacts du téléphone</button>
-      <button class="ghost" id="btnGoogle">📇 Import Google</button>
-      <button class="ghost" id="btnGroupe">👨‍👩‍👧 Message groupe</button>
-      <button class="ghost" id="btnInstall" hidden>📲 Installer</button>
-    </div>
-    <label>📥 Ou importer un fichier exporté (Google CSV / vCard .vcf) — lecture 100 % locale
-      <input type="file" id="fichier" accept=".csv,.vcf,text/csv,text/vcard"></label>
-    <details>
-      <summary class="note">⚙️ Réglage Google (Client ID) — une seule fois</summary>
-      <label>Client ID OAuth<input id="clientId" placeholder="1234567890-abc.apps.googleusercontent.com"></label>
-      <p class="note">console.cloud.google.com → activer « People API » → écran de consentement en « Testing » + ton Gmail en test user → ID client OAuth « Application Web » avec l'origine <code id="origine"></code>.</p>
-    </details>
 
     <h2>3 · Envoi</h2>
     <div class="row">
       <button id="generer">🚀 Générer la liste</button>
-      <input id="recherche" placeholder="🔎 Filtrer un prénom…" style="flex:1;min-width:150px;margin:5px 0 0">
+      <input id="recherche" placeholder="🔎 Filtrer un nom…" style="flex:1;min-width:150px;margin:5px 0 0">
     </div>
     <ul id="liste"></ul>
     <p id="stats"></p>
@@ -101,7 +113,7 @@ summary{cursor:pointer}
       <button class="ghost" id="btnReset">↩️ Remettre les envois à zéro</button>
       <button class="ghost" id="btnWipe">🗑️ Effacer toutes mes données</button>
     </div>
-    <p class="note">Tout reste dans ton navigateur (localStorage). Aucun serveur, aucun envoi automatique : tu valides chaque message.</p>
+    <p class="note">Tes contacts restent dans ton navigateur (localStorage). Aucun compte, aucun serveur, aucun envoi automatique : tu valides chaque message.</p>
   </section>
 
 </main>
@@ -109,8 +121,9 @@ summary{cursor:pointer}
 'use strict';
 const $ = id => document.getElementById(id);
 const ANNEE = 2027;
-const CIBLE = new Date(ANNEE, 0, 1, 0, 0, 0);   // minuit, heure locale
-const INDICATIF = '33';                          // pays par défaut pour les 06...
+const CIBLE = new Date(ANNEE, 0, 1, 0, 0, 0);      // minuit, heure locale
+const INDICATIF = '33';                             // pays par défaut pour les 06...
+const INCOMING = 'voeux2027-incoming';              // boîte de réception du partage système
 const MSG_DEFAUT = "✨ Bonne année {prenom} ! 🎉\nJe te souhaite une merveilleuse année {annee} : bonheur, santé et réussite.\nUne petite carte animée rien que pour toi 👉 {lien}\n🥂 {de}";
 
 /* ---------- 1. Feux d'artifice ---------- */
@@ -166,7 +179,12 @@ function majCompte(){
 majCompte();
 setInterval(majCompte, 1000);
 
-/* ---------- 3. Utilitaires contacts ---------- */
+/* ---------- 3. Noms & numéros ---------- */
+function cleanName(s){
+  return String(s || '').replace(/[,;]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+}
+const prenomOf = n => String(n).trim().split(' ')[0] || '';
+const nomOf = n => String(n).trim().split(' ').slice(1).join(' ');
 function cleanNum(t){
   let p = String(t || '').replace(/[^\d+]/g, '').replace(/(?!^)\+/g, '');
   if (p.startsWith('+')) p = p.slice(1);
@@ -175,7 +193,7 @@ function cleanNum(t){
   return p;
 }
 function lineFrom(nom, val){
-  nom = String(nom || '').trim().split(/\s+/)[0].replace(/[,;]/g, ' ').trim();
+  nom = cleanName(nom);                              // prénom + nom de famille conservés
   if (!nom) return null;
   const v = String(val || '').trim();
   if (!v) return nom;
@@ -183,15 +201,17 @@ function lineFrom(nom, val){
   const n = cleanNum(v);
   return n.length >= 9 ? nom + ',' + n : nom;
 }
-const keyOf = l => {
+const splitLine = l => {
   const i = l.indexOf(',');
-  const n = (i < 0 ? l : l.slice(0, i)).trim().toLowerCase();
-  let c = (i < 0 ? '' : l.slice(i + 1)).trim();
-  if (c && c.indexOf('@') < 0) c = cleanNum(c);
-  return n + '|' + c;
+  return { nom: (i < 0 ? l : l.slice(0, i)).trim(), contact: (i < 0 ? '' : l.slice(i + 1)).trim() };
+};
+const keyOf = l => {
+  const o = splitLine(l);
+  const c = o.contact && o.contact.indexOf('@') < 0 ? cleanNum(o.contact) : o.contact;
+  return o.nom.toLowerCase() + '|' + c;
 };
 
-/* ---------- 4. Parseur CSV (Google / Outlook) ---------- */
+/* ---------- 4. CSV (Google / Outlook / sans en-tête) ---------- */
 function parseCSV(text){
   const rows = []; let row = [], val = '', q = false;
   text = String(text).replace(/^\uFEFF/, '');
@@ -217,17 +237,25 @@ function contactsFromCSV(text){
   const hasHeader = head.some(h => /name|nom|phone|tel|mail/.test(h));
   const H = hasHeader ? head : rows[0].map((_, i) => 'col' + i);
   const body = hasHeader ? rows.slice(1) : rows;
-  const iFirst = H.findIndex(h => /^(given name|first name|prenom|prénom)$/.test(h));
-  const iName  = H.findIndex(h => /^(name|display name|full name|nom|nom complet)$/.test(h));
-  const iNom = iFirst > -1 ? iFirst : (iName > -1 ? iName : 0);
+  const find = re => H.findIndex(h => re.test(h));
+  const iFirst = find(/^(given name|first name|prenom|prénom)$/);
+  const iLast  = find(/^(family name|last name|surname|nom de famille|nom)$/);
+  const iFull  = find(/^(name|display name|full name|nom complet|fn)$/);
   const phoneCols = [], mailCols = [];
   H.forEach((h, i) => {
     if (/phone|téléphone|tel|mobile|portable/.test(h) && !/type|label/.test(h)) phoneCols.push(i);
     if (/e-?mail|courriel/.test(h) && !/type|label/.test(h)) mailCols.push(i);
   });
+  const get = (r, i) => (i > -1 ? String(r[i] || '').trim() : '');
   const out = [], seen = new Set();
   for (const r of body){
-    let nom = ((r[iFirst] || '') || (r[iName] || '') || (r[iNom] || '')).trim();
+    const first = get(r, iFirst), last = get(r, iLast), full = get(r, iFull);
+    let nom = '';
+    if (first && last) nom = first + ' ' + last;
+    else if (full) nom = full;
+    else if (first) nom = first;
+    else if (last) nom = last;
+    else nom = String(r[0] || '').trim();
     if (!nom) continue;
     const cand = [];
     if (phoneCols.length){
@@ -258,7 +286,7 @@ function contactsFromCSV(text){
   return out;
 }
 
-/* ---------- 5. Parseur vCard (.vcf) ---------- */
+/* ---------- 5. vCard (.vcf) ---------- */
 function qpDecode(s){
   const bytes = [];
   for (let i = 0; i < s.length; i++){
@@ -272,7 +300,7 @@ function contactsFromVCF(text){
   const cards = flat.split(/BEGIN:VCARD/i).slice(1);
   const out = [], seen = new Set();
   for (const card of cards){
-    let fn = '', gn = ''; const tels = [], mails = [];
+    let fn = '', prenom = '', famille = ''; const tels = [], mails = [];
     for (const raw of card.split('\n')){
       if (/^END:VCARD/i.test(raw)) break;
       const idx = raw.indexOf(':'); if (idx < 0) continue;
@@ -281,12 +309,13 @@ function contactsFromVCF(text){
       let val = raw.slice(idx + 1).trim();
       if (/QUOTED-PRINTABLE/i.test(params)) val = qpDecode(val);
       if (tag === 'FN') fn = val;
-      else if (tag === 'N' && !gn){ const p = val.split(';'); gn = (p[1] || p[0] || '').trim(); }
+      else if (tag === 'N'){ const p = val.split(';'); famille = (p[0] || '').trim(); prenom = (p[1] || '').trim(); }
       else if (tag === 'TEL') tels.push({ v: val, mobile: /CELL|MOBILE|PORTABLE/i.test(params) ? 1 : 0 });
       else if (tag === 'EMAIL') mails.push(val);
     }
     tels.sort((a, b) => b.mobile - a.mobile);
-    const l = lineFrom(gn || fn, (tels[0] && tels[0].v) || mails[0] || '');
+    const nom = (prenom && famille) ? prenom + ' ' + famille : (fn || prenom || famille);
+    const l = lineFrom(nom, (tels[0] && tels[0].v) || mails[0] || '');
     if (!l) continue;
     const k = keyOf(l);
     if (seen.has(k)) continue;
@@ -294,17 +323,18 @@ function contactsFromVCF(text){
   }
   return out;
 }
+const parseAny = txt => /BEGIN:VCARD/i.test(txt) ? contactsFromVCF(txt) : contactsFromCSV(txt);
 
-/* ---------- 6. Routage carte / tableau de bord ---------- */
+/* ---------- 6. Routage ---------- */
 const q = new URLSearchParams(location.search);
 const pageUrl = location.origin + location.pathname;
 
 if (q.has('to')) {
-  /* ===== MODE CARTE (ce que voient tes proches) ===== */
+  /* ===== CARTE REÇUE ===== */
   $('admin').remove();
   $('carte').hidden = false;
-  const to = (q.get('to') || '').slice(0, 40).trim() || 'toi';
-  const de = (q.get('de') || '').slice(0, 40).trim();
+  const to = cleanName(q.get('to')).slice(0, 60) || 'toi';
+  const de = cleanName(q.get('de')).slice(0, 60);
   document.title = 'Bonne année ' + to + ' ! ✨';
   $('titre').textContent = 'Bonne année ' + to + ' ! 🎉';
   $('signature').textContent = de ? 'Avec toute mon amitié — ' + de : '';
@@ -312,10 +342,9 @@ if (q.has('to')) {
   $('boum').onclick = () => { for (let i = 0; i < 4; i++) setTimeout(() => boom(Math.random() * W, Math.random() * H * 0.7), i * 250); };
   addEventListener('pointerdown', e => boom(e.clientX, e.clientY));
 } else {
-  /* ===== MODE ENVOI (ton tableau de bord) ===== */
+  /* ===== TABLEAU DE BORD ===== */
   $('carte').remove();
   $('admin').hidden = false;
-  $('origine').textContent = location.origin;
 
   const KEY = 'voeux2027';
   let store = {};
@@ -325,21 +354,21 @@ if (q.has('to')) {
   $('base').value = store.base || pageUrl;
   $('msg').value = store.msg || MSG_DEFAUT;
   $('contacts').value = store.contacts || '';
-  $('clientId').value = localStorage.getItem(KEY + '_cid') || '';
 
   const persist = () => localStorage.setItem(KEY, JSON.stringify({
     from: $('from').value, base: $('base').value, msg: $('msg').value,
     contacts: $('contacts').value, sent: Array.from(sent)
   }));
   ['from', 'base', 'msg', 'contacts'].forEach(id => $(id).addEventListener('input', persist));
-  $('clientId').addEventListener('input', () => localStorage.setItem(KEY + '_cid', $('clientId').value.trim()));
 
-  function buildMsg(nom){
+  function buildMsg(nomComplet, prenomForce){
     const de = $('from').value.trim();
     const base = ($('base').value.trim() || pageUrl).split('?')[0];
-    const lien = base + '?to=' + encodeURIComponent(nom) + '&de=' + encodeURIComponent(de);
+    const lien = base + '?to=' + encodeURIComponent(nomComplet) + '&de=' + encodeURIComponent(de);
     return ($('msg').value || MSG_DEFAUT)
-      .split('{prenom}').join(nom)
+      .split('{nomcomplet}').join(nomComplet)
+      .split('{prenom}').join(prenomForce || prenomOf(nomComplet))
+      .split('{nom}').join(nomOf(nomComplet))
       .split('{lien}').join(lien)
       .split('{annee}').join(String(ANNEE))
       .split('{de}').join(de);
@@ -356,25 +385,23 @@ if (q.has('to')) {
     persist();
     const ul = $('liste'); ul.innerHTML = '';
     $('contacts').value.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
-      const parts = line.split(/[,;]/);
-      const nom = parts.shift().trim();
-      if (!nom) return;
-      const contact = parts.join('').trim();
-      const msg = buildMsg(nom);
+      const o = splitLine(line);
+      if (!o.nom) return;
+      const msg = buildMsg(o.nom);
       const li = document.createElement('li');
       const lab = document.createElement('span');
       lab.className = 'nom';
-      lab.textContent = nom;
+      lab.textContent = o.nom;
       lab.title = 'Clic : marquer comme envoyé / à faire';
-      if (contact){
+      if (o.contact){
         const small = document.createElement('span');
         small.className = 'num';
-        small.textContent = contact.indexOf('@') > -1 ? contact : '+' + cleanNum(contact);
+        small.textContent = o.contact.indexOf('@') > -1 ? o.contact : '+' + cleanNum(o.contact);
         lab.appendChild(small);
       }
-      lab.onclick = () => { sent.has(nom) ? sent.delete(nom) : sent.add(nom); li.classList.toggle('ok'); persist(); stats(); };
+      lab.onclick = () => { sent.has(o.nom) ? sent.delete(o.nom) : sent.add(o.nom); li.classList.toggle('ok'); persist(); stats(); };
       li.appendChild(lab);
-      const mark = () => { sent.add(nom); li.classList.add('ok'); persist(); stats(); };
+      const mark = () => { sent.add(o.nom); li.classList.add('ok'); persist(); stats(); };
       const mk = (txt, href) => {
         const a = document.createElement('a');
         a.className = 'btn'; a.textContent = txt; a.href = href;
@@ -382,11 +409,11 @@ if (q.has('to')) {
         a.addEventListener('click', () => setTimeout(mark, 400));
         li.appendChild(a);
       };
-      if (contact){
-        if (contact.indexOf('@') > -1){
-          mk('📧 Mail', 'mailto:' + contact + '?subject=' + encodeURIComponent('Bonne année ' + ANNEE + ' ✨') + '&body=' + encodeURIComponent(msg));
+      if (o.contact){
+        if (o.contact.indexOf('@') > -1){
+          mk('📧 Mail', 'mailto:' + o.contact + '?subject=' + encodeURIComponent('Bonne année ' + ANNEE + ' ✨') + '&body=' + encodeURIComponent(msg));
         } else {
-          const n = cleanNum(contact);
+          const n = cleanNum(o.contact);
           mk('💬 WhatsApp', 'https://wa.me/' + n + '?text=' + encodeURIComponent(msg));
           mk('📱 SMS', 'sms:+' + n + '?&body=' + encodeURIComponent(msg));
         }
@@ -402,7 +429,7 @@ if (q.has('to')) {
         mark();
       };
       li.appendChild(cp);
-      if (sent.has(nom)) li.classList.add('ok');
+      if (sent.has(o.nom)) li.classList.add('ok');
       ul.appendChild(li);
     });
     filtre();
@@ -416,9 +443,7 @@ if (q.has('to')) {
   }
   $('recherche').addEventListener('input', filtre);
   $('generer').onclick = render;
-  $('msg').addEventListener('input', () => { if ($('liste').children.length) render(); });
-  $('from').addEventListener('input', () => { if ($('liste').children.length) render(); });
-  $('base').addEventListener('input', () => { if ($('liste').children.length) render(); });
+  ['msg', 'from', 'base'].forEach(id => $(id).addEventListener('input', () => { if ($('liste').children.length) render(); }));
 
   function mergeLines(lines){
     const map = new Map();
@@ -427,10 +452,15 @@ if (q.has('to')) {
     lines.forEach(l => {
       const k = keyOf(l);
       if (map.has(k)) return;
-      const nom = l.split(',')[0].trim().toLowerCase();
-      const riche = l.indexOf(',') > -1;
-      const vide = Array.from(map.entries()).filter(e => e[1].indexOf(',') < 0 && e[1].trim().toLowerCase() === nom);
-      if (riche && vide.length === 1){ map.delete(vide[0][0]); map.set(k, l); return; }
+      const o = splitLine(l);
+      const nomL = o.nom.toLowerCase();
+      const pauvre = Array.from(map.entries()).filter(e => {
+        const p = splitLine(e[1]);
+        if (p.contact) return false;
+        const a = p.nom.toLowerCase();
+        return a === nomL || nomL.indexOf(a + ' ') === 0 || a.indexOf(nomL + ' ') === 0;
+      });
+      if (o.contact && pauvre.length === 1){ map.delete(pauvre[0][0]); map.set(k, l); return; }
       map.set(k, l); added++;
     });
     $('contacts').value = Array.from(map.values()).join('\n');
@@ -438,117 +468,97 @@ if (q.has('to')) {
     return added;
   }
 
-  /* --- Import fichier CSV / vCard (100 % local) --- */
-  $('fichier').addEventListener('change', async e => {
-    const f = e.target.files[0]; if (!f) return;
+  /* --- A. Sélecteur natif du téléphone --- */
+  const PICKER = ('contacts' in navigator) && ('select' in navigator.contacts);
+  async function viaPicker(){
+    const props = await navigator.contacts.getProperties();
+    const want = ['name', 'tel'].filter(p => props.indexOf(p) > -1);
+    const picked = await navigator.contacts.select(want, { multiple: true });
+    const lines = picked.map(c => lineFrom((c.name || [])[0], (c.tel || [])[0])).filter(Boolean);
+    return lines.length ? mergeLines(lines) : 0;
+  }
+  $('btnImport').textContent = PICKER ? '📱 Choisir dans mes contacts' : '📄 Importer un fichier .vcf / .csv';
+  $('btnImport').onclick = async () => {
+    if (!PICKER){ $('fichier').click(); return; }
+    try {
+      const n = await viaPicker();
+      if (n) alert(n + ' contacts ajoutés ✅');
+    } catch (e) { $('fichier').click(); }
+  };
+  $('btnFichier').onclick = () => $('fichier').click();
+
+  /* --- B. Fichier .vcf / .csv --- */
+  async function ingestFile(f){
+    if (!f) return;
     const txt = await f.text();
-    const lines = /\.vcf$/i.test(f.name) || /BEGIN:VCARD/i.test(txt) ? contactsFromVCF(txt) : contactsFromCSV(txt);
-    if (!lines.length){ alert('Aucun contact exploitable dans ce fichier.'); e.target.value = ''; return; }
+    const lines = parseAny(txt);
+    if (!lines.length){ alert('Aucun contact exploitable dans ce fichier.'); return; }
     const n = mergeLines(lines);
-    alert(n + ' nouveaux contacts ajoutés ✅\n' + lines.length + ' fiches lues, traitement 100 % local.');
+    alert(n + ' nouveaux contacts ✅ (' + lines.length + ' fiches lues, traitement 100 % local)');
+  }
+  $('fichier').addEventListener('change', async e => {
+    await ingestFile(e.target.files[0]);
     e.target.value = '';
   });
 
-  /* --- Contact Picker API (Android / Chrome) --- */
-  if ('contacts' in navigator && 'select' in navigator.contacts){
-    $('btnPicker').hidden = false;
-    $('btnPicker').onclick = async () => {
-      try {
-        const props = await navigator.contacts.getProperties();
-        const want = ['name', 'tel'].filter(p => props.indexOf(p) > -1);
-        const picked = await navigator.contacts.select(want, { multiple: true });
-        const lines = picked.map(c => lineFrom((c.name || [])[0], (c.tel || [])[0])).filter(Boolean);
-        if (!lines.length){ alert('Aucun contact sélectionné.'); return; }
-        alert(mergeLines(lines) + ' nouveaux contacts ajoutés ✅');
-      } catch (e) { /* annulation : on ne fait rien */ }
-    };
-  }
-
-  /* --- Google People API (OAuth) --- */
-  const SCOPE = 'https://www.googleapis.com/auth/contacts.readonly';
-  const loadGis = () => new Promise((res, rej) => {
-    if (window.google && window.google.accounts && window.google.accounts.oauth2) return res();
-    const s = document.createElement('script');
-    s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
-    s.onload = res; s.onerror = () => rej(new Error('Script Google indisponible (réseau ou bloqueur).'));
-    document.head.appendChild(s);
+  /* --- C. Glisser-déposer / coller --- */
+  addEventListener('dragover', e => { e.preventDefault(); });
+  addEventListener('drop', async e => {
+    e.preventDefault();
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) await ingestFile(f);
   });
-  async function fetchAllContacts(token){
-    const out = []; let pageToken = '', pages = 0;
-    do {
-      const u = new URL('https://people.googleapis.com/v1/people/me/connections');
-      u.searchParams.set('personFields', 'names,phoneNumbers,emailAddresses');
-      u.searchParams.set('pageSize', '1000');
-      u.searchParams.set('sources', 'READ_SOURCE_TYPE_CONTACT');
-      if (pageToken) u.searchParams.set('pageToken', pageToken);
-      const r = await fetch(u, { headers: { Authorization: 'Bearer ' + token } });
-      if (!r.ok) throw new Error('People API ' + r.status + ' : ' + (await r.text()).slice(0, 180));
-      const j = await r.json();
-      (j.connections || []).forEach(p => {
-        const names = (p.names || [])[0] || {};
-        const ph = p.phoneNumbers || [];
-        const mob = ph.filter(x => /mobile|portable|cell/i.test(x.type || ''))[0] || ph[0] || {};
-        const mail = ((p.emailAddresses || [])[0] || {}).value || '';
-        const l = lineFrom(names.givenName || names.displayName || '', mob.value || mail);
-        if (l) out.push(l);
-      });
-      pageToken = j.nextPageToken || '';
-      pages++;
-    } while (pageToken && pages < 30);
-    return out;
-  }
-  $('btnGoogle').onclick = async () => {
-    const cid = $('clientId').value.trim();
-    if (!cid){ document.querySelector('details').open = true; alert('Renseigne d’abord ton Client ID Google (voir l’encadré Réglage Google).'); return; }
-    localStorage.setItem(KEY + '_cid', cid);
-    const btn = $('btnGoogle');
-    const reset = () => { btn.disabled = false; btn.textContent = '📇 Import Google'; };
-    btn.disabled = true; btn.textContent = '⏳ Connexion…';
-    try {
-      await loadGis();
-      const client = google.accounts.oauth2.initTokenClient({
-        client_id: cid,
-        scope: SCOPE,
-        callback: async resp => {
-          if (resp.error){ alert('Autorisation refusée : ' + resp.error); return reset(); }
-          try {
-            btn.textContent = '⏳ Lecture des contacts…';
-            const lines = await fetchAllContacts(resp.access_token);
-            const n = mergeLines(lines);
-            alert(n + ' nouveaux contacts ✅ (' + lines.length + ' fiches lues dans ton compte Google)');
-          } catch (err){ alert('Erreur : ' + err.message); }
-          try { google.accounts.oauth2.revoke(resp.access_token, () => {}); } catch (e) {}
-          reset();
-        },
-        error_callback: err => { alert('Popup Google fermée ou bloquée (' + (err && err.type) + ')'); reset(); }
-      });
-      client.requestAccessToken();
-    } catch (err){ alert(err.message); reset(); }
-  };
+  $('contacts').addEventListener('paste', e => {
+    const txt = (e.clipboardData || window.clipboardData).getData('text');
+    if (/BEGIN:VCARD/i.test(txt) || /given name|first name|family name/i.test(txt)){
+      e.preventDefault();
+      const n = mergeLines(parseAny(txt));
+      alert(n + ' nouveaux contacts importés depuis le presse-papiers ✅');
+    }
+  });
 
-  /* --- Message de groupe --- */
+  /* --- D. Partage système reçu (Web Share Target) --- */
+  async function takeIncoming(){
+    if (!('caches' in window)) return 0;
+    try {
+      const c = await caches.open(INCOMING);
+      const url = new URL('__incoming', pageUrl);
+      const hit = await c.match(url);
+      if (!hit) return 0;
+      const txt = await hit.text();
+      await c.delete(url);
+      const lines = parseAny(txt);
+      return lines.length ? mergeLines(lines) : 0;
+    } catch (e) { return 0; }
+  }
+
   $('btnGroupe').onclick = async () => {
-    const msg = buildMsg('à tous');
+    const msg = buildMsg('tout le monde', 'tout le monde');
     try { await navigator.clipboard.writeText(msg); alert('Message de groupe copié ✅\nColle-le dans votre groupe WhatsApp / Messenger.'); }
     catch (e){ prompt('Copie le message :', msg); }
   };
-
-  /* --- Reset / effacement --- */
   $('btnReset').onclick = () => {
     if (!confirm('Remettre tous les envois à zéro ?')) return;
     sent.clear(); persist(); render();
   };
   $('btnWipe').onclick = () => {
     if (!confirm('Effacer définitivement prénom, contacts, message et suivi stockés dans ce navigateur ?')) return;
-    localStorage.removeItem(KEY); localStorage.removeItem(KEY + '_cid'); location.reload();
+    localStorage.removeItem(KEY); location.reload();
   };
 
-  /* --- Installation PWA --- */
   let promptInstall = null;
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInstall = e; $('btnInstall').hidden = false; });
-  $('btnInstall').onclick = async () => { if (!promptInstall) return; promptInstall.prompt(); promptInstall = null; $('btnInstall').hidden = true; };
+  $('btnInstall').onclick = async () => {
+    if (promptInstall){ promptInstall.prompt(); promptInstall = null; $('btnInstall').hidden = true; return; }
+    alert("iPhone : bouton Partager de Safari → « Sur l'écran d'accueil ».\nAndroid/Chrome : menu ⋮ → « Installer l'application ».");
+  };
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('installBox').hidden = true;
 
   if ($('contacts').value.trim()) render();
+  takeIncoming().then(n => {
+    if (n) alert(n + ' contacts reçus depuis le partage ✅');
+    if (q.has('incoming')) history.replaceState(null, '', pageUrl);
+  });
 }
 
 /* ---------- 7. Service worker ---------- */
