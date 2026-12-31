@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vœux Express 2027 ✨</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,sans-serif;background:#080814;color:#f5f0e6;min-height:100vh}
+#fx{position:fixed;inset:0;pointer-events:none}
+section{position:relative;max-width:640px;margin:0 auto;padding:24px}
+h1{font-size:2rem;background:linear-gradient(90deg,#ffd700,#ff9d00);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
+#carte{text-align:center;padding-top:15vh}
+#carte h1{font-size:2.6rem}
+#countdown{font-size:1.4rem;margin:20px 0;color:#ffd700;font-variant-numeric:tabular-nums}
+#signature{opacity:.8;margin-bottom:24px}
+input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#12122a;color:#fff;margin:6px 0 14px}
+textarea{min-height:110px;font-family:monospace}
+button,.btn{display:inline-block;padding:8px 14px;border-radius:20px;border:0;background:#ffd700;color:#111;font-weight:600;cursor:pointer;text-decoration:none;margin:3px;font-size:.9rem}
+li{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px;border-bottom:1px solid #222;list-style:none}
+li span{flex:1;min-width:90px;font-weight:600}
+li.ok{opacity:.45}
+li.ok span::after{content:" ✅"}
+#stats{margin-top:12px;color:#ffd700}
+.creer{color:#ffd700}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<section id="carte" hidden>
+  <h1 id="titre"></h1>
+  <p>Que 2027 t'apporte bonheur, santé et réussite 🥂</p>
+  <div id="countdown"></div>
+  <p id="signature"></p>
+  <a class="creer" id="creer">✨ Crée ta propre carte de vœux</a>
+</section>
+
+<section id="admin" hidden>
+  <h1>Vœux Express 2027 ✨</h1>
+  <label>Ton prénom<input id="from" placeholder="Mike"></label>
+  <label>Lien public de cette page<input id="base"></label>
+  <label>Contacts — un par ligne : <code>Prénom,téléphone</code> ou <code>Prénom,email</code> (téléphone optionnel)
+  <textarea id="contacts" placeholder="Sarah,0612345678&#10;Maman,0612345678&#10;Papy&#10;Copain,0612345678"></textarea></label>
+  <button id="generer">🚀 Générer la liste d'envoi</button>
+  <ul id="liste"></ul>
+  <p id="stats"></p>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+
+/* Feux d'artifice */
+const cv=$('fx'),cx=cv.getContext('2d');let W,H,P=[];
+const resize=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};
+resize();addEventListener('resize',resize);
+const boom=(x,y)=>{const h=Math.random()*360;for(let i=0;i<70;i++){const a=Math.random()*6.283,s=1+Math.random()*4;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:60+Math.random()*40,h})}};
+(function tick(){cx.fillStyle='rgba(8,8,20,.22)';cx.fillRect(0,0,W,H);
+if(Math.random()<.04)boom(Math.random()*W,Math.random()*H*.6);
+P=P.filter(p=>p.l>0);
+for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.l--;cx.fillStyle=`hsla(${p.h},100%,60%,${p.l/100})`;cx.fillRect(p.x,p.y,2,2)}
+requestAnimationFrame(tick)})();
+
+/* Compte à rebours */
+const cible=new Date('2027-01-01T00:00:00');
+setInterval(()=>{const el=$('countdown');if(!el)return;const d=cible-Date.now();
+if(d<=0){el.textContent='🎆 BONNE ANNÉE 2027 !';return}
+const h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3);
+el.textContent=`Minuit dans ${h}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`},1000);
+
+const q=new URLSearchParams(location.search);
+const pageUrl=location.origin+location.pathname;
+
+if(q.has('to')){
+  /* MODE CARTE (ce que voient tes contacts) */
+  $('admin').remove();$('carte').hidden=false;
+  const to=q.get('to'),de=q.get('de')||'';
+  document.title=`Bonne année ${to} ! ✨`;
+  $('titre').textContent=`Bonne année ${to} ! 🎉`;
+  $('signature').textContent=de?`Avec toute mon amitié — ${de}`:'';
+  $('creer').href=pageUrl;
+}else{
+  /* MODE ENVOI (ton tableau de bord) */
+  $('carte').remove();$('admin').hidden=false;
+  const store=JSON.parse(localStorage.getItem('voeux2027')||'{}');
+  $('from').value=store.from||'';
+  $('base').value=store.base||pageUrl;
+  $('contacts').value=store.contacts||'';
+  const sent=new Set(store.sent||[]);
+  const save=()=>localStorage.setItem('voeux2027',JSON.stringify({from:$('from').value,base:$('base').value,contacts:$('contacts').value,sent:[...sent]}));
+  ['from','base','contacts'].forEach(id=>$(id).addEventListener('input',save));
+  const norm=t=>{t=t.trim();if(t.includes('@'))return{type:'mail',v:t};
+    let p=t.replace(/[^\d+]/g,'').replace(/^\+/,'');if(p.startsWith('0'))p='33'+p.slice(1);return{type:'tel',v:p}};
+  $('generer').onclick=()=>{
+    save();
+    const from=$('from').value.trim()||'Moi';
+    const base=$('base').value.trim().split('?')[0];
+    const ul=$('liste');ul.innerHTML='';
+    const stats=()=>{$('stats').textContent=`${ul.querySelectorAll('li.ok').length} / ${ul.querySelectorAll('li').length} vœux envoyés ✅`};
+    $('contacts').value.split('\n').map(l=>l.trim()).filter(Boolean).forEach(line=>{
+      const parts=line.split(/[,;]/);const n=parts.shift().trim();if(!n)return;
+      const t=parts.join('').trim();
+      const link=`${base}?to=${encodeURIComponent(n)}&de=${encodeURIComponent(from)}`;
+      const msg=`✨ Bonne année ${n} ! 🎉 Je te souhaite une merveilleuse année 2027, pleine de bonheur et de santé. Une petite carte rien que pour toi : ${link} 🥂`;
+      const li=document.createElement('li');
+      const lab=document.createElement('span');lab.textContent=n;li.appendChild(lab);
+      const mark=()=>{sent.add(n);li.classList.add('ok');save();stats()};
+      const mk=(txt,href)=>{const a=document.createElement('a');a.className='btn';a.textContent=txt;a.href=href;a.target='_blank';a.rel='noopener';a.addEventListener('click',()=>setTimeout(mark,400));li.appendChild(a)};
+      if(t){const c=norm(t);
+        if(c.type==='mail')mk('📧 Mail',`mailto:${c.v}?subject=${encodeURIComponent('Bonne année 2027 ✨')}&body=${encodeURIComponent(msg)}`);
+        else{mk('💬 WhatsApp',`https://wa.me/${c.v}?text=${encodeURIComponent(msg)}`);mk('📱 SMS',`sms:+${c.v}?&body=${encodeURIComponent(msg)}`)}
+      }else mk('💬 WhatsApp',`https://wa.me/?text=${encodeURIComponent(msg)}`);
+      const cp=document.createElement('button');cp.textContent='📋 Copier';
+      cp.onclick=async()=>{await navigator.clipboard.writeText(msg);cp.textContent='✅ Copié';mark()};
+      li.appendChild(cp);
+      if(sent.has(n))li.classList.add('ok');
+      ul.appendChild(li);
+    });
+    stats();
+  };
+  if($('contacts').value)$('generer').click();
+}
+</script>
+</body>
+</html>
